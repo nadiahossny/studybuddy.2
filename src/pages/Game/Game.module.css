@@ -1,0 +1,487 @@
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.header h1 {
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+  color: var(--primary);
+}
+
+.subtitle {
+  font-size: 1.1rem;
+  color: #999;
+  margin: 0;
+}
+
+/* Difficulty Card */
+.difficultyCard {
+  background: var(--card-bg);
+  border-radius: 15px;
+  padding: 25px;
+  margin-bottom: 30px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.difficultyCard h3 {
+  margin-top: 0;
+  margin-bottom: 20px;
+  color: var(--text);
+}
+
+.difficultyButtons {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 15px;
+}
+
+.diffBtn {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 15px;
+  border: 2px solid var(--border);
+  background: var(--white);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-align: left;
+}
+
+.diffBtn:hover:not(:disabled) {
+  border-color: var(--primary);
+  background: var(--bg-light);
+  transform: translateY(-2px);
+}
+
+.diffBtn.active {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: white;
+}
+
+.diffBtn.active .diffName,
+.diffBtn.active .diffPairs {
+  color: white;
+}
+
+.diffBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.diffLevel {
+  font-size: 2rem;
+  flex-shrink: 0;
+}
+
+.diffInfo {
+  flex: 1;
+}
+
+.diffName {
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+.diffPairs {
+  font-size: 0.85rem;
+  color: #999;
+}
+
+/* Stats Bar */
+.statsBar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.statItem {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+  color: white;
+  padding: 20px;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(100, 181, 246, 0.3);
+}
+
+.statLabel {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 600;
+  opacity: 0.9;
+  margin-bottom: 8px;
+}
+
+.statValue {
+  display: block;
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+/* Game Board */
+.gameBoard {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+  gap: 12px;
+  margin-bottom: 30px;
+  padding: 20px;
+  background: var(--card-bg);
+  border-radius: 15px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.card {
+  position: relative;
+  aspect-ratio: 1;
+  cursor: pointer;
+  perspective: 1000px;
+  transform-style: preserve-3d;
+  transition: transform 0.2s;
+}
+
+.card:not(.matched) {
+  animation: float 3s ease-in-out infinite;
+}
+
+.card:hover:not(.matched) {
+  animation: none;
+  transform: scale(1.05);
+}
+
+.cardInner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.6s;
+  transform-style: preserve-3d;
+}
+
+.card.flipped .cardInner {
+  transform: rotateY(180deg);
+}
+
+.card.matched {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.cardFace {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 2rem;
+  backface-visibility: hidden;
+}
+
+.cardFront {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+  color: white;
+  border: 3px solid var(--card-border);
+  box-shadow: none;
+}
+
+.cardBack {
+  background: var(--white);
+  border: 2px solid var(--primary);
+  transform: rotateY(180deg);
+  color: var(--text);
+}
+
+.card.matched .cardFace {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Start Screen */
+.startScreen,
+.winScreen {
+  position: relative;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  animation: none;
+  padding: 8px 0;
+}
+
+.startContent,
+.winContent {
+  background: var(--card-bg);
+  padding: 20px;
+  border-radius: 12px;
+  text-align: center;
+  max-width: 520px;
+  border: 1px solid var(--card-border);
+}
+
+.startContent h2,
+.winContent h2 {
+  margin-top: 0;
+  font-size: 2rem;
+  color: var(--primary);
+}
+
+.startContent p,
+.winContent p {
+  color: #666;
+  margin-bottom: 20px;
+  line-height: 1.6;
+}
+
+.bestScore {
+  background: var(--bg-light);
+  padding: 15px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  border-left: 4px solid var(--primary);
+}
+
+.bestScore h4 {
+  margin: 0 0 8px;
+  color: var(--primary);
+  font-size: 0.95rem;
+}
+
+.bestScore p {
+  margin: 0;
+  color: var(--text);
+  font-weight: 600;
+}
+
+.startBtn,
+.playAgainBtn,
+.changeDiffBtn {
+  padding: 12px 30px;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(100, 181, 246, 0.3);
+}
+
+.startBtn:hover,
+.playAgainBtn:hover,
+.changeDiffBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(100, 181, 246, 0.4);
+}
+
+.winStats {
+  font-size: 1.1rem;
+  color: var(--primary);
+  font-weight: 600;
+  margin-bottom: 10px !important;
+}
+
+.newRecord {
+  color: #ffc107;
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 20px !important;
+}
+
+.winActions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.playAgainBtn {
+  width: 100%;
+}
+
+.changeDiffBtn {
+  background: var(--bg-light);
+  color: var(--text);
+  box-shadow: none;
+  border: 2px solid var(--primary);
+}
+
+.changeDiffBtn:hover {
+  background: var(--primary);
+  color: white;
+}
+
+/* Quit Button */
+.quitBtn {
+  display: block;
+  margin: 30px auto;
+  padding: 10px 20px;
+  background: #ef5350;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.quitBtn:hover {
+  background: #e53935;
+  transform: translateY(-2px);
+}
+
+/* Scores Card */
+.scoresCard {
+  background: var(--card-bg);
+  border-radius: 15px;
+  padding: 25px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.scoresCard h3 {
+  margin-top: 0;
+  margin-bottom: 20px;
+  color: var(--text);
+}
+
+.scoresList {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 15px;
+}
+
+.scoreItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px;
+  background: var(--bg-light);
+  border-radius: 10px;
+  border-left: 4px solid var(--primary);
+}
+
+.scoreLevel {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.scoreValue {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.scoreValue span {
+  font-weight: 600;
+  color: var(--primary);
+  font-size: 0.95rem;
+}
+
+.scoreTime {
+  font-size: 0.8rem !important;
+  color: #999 !important;
+}
+
+.noScore {
+  color: #999 !important;
+  font-weight: 400 !important;
+}
+
+/* Dark Mode */
+:global(body.dark-mode) .diffBtn {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.1);
+  color: var(--text);
+}
+
+:global(body.dark-mode) .startContent,
+:global(body.dark-mode) .winContent {
+  background: #1e1e1e;
+  color: var(--text);
+}
+
+:global(body.dark-mode) .cardBack {
+  background: #1e1e1e;
+  border-color: var(--primary);
+}
+
+/* Animations */
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .gameBoard {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    padding: 15px;
+  }
+
+  .statsBar {
+    grid-template-columns: 1fr;
+  }
+
+  .startContent,
+  .winContent {
+    margin: 20px;
+    padding: 30px 20px;
+  }
+
+  .startContent h2,
+  .winContent h2 {
+    font-size: 1.5rem;
+  }
+
+  .difficultyButtons {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .gameBoard {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .header h1 {
+    font-size: 1.8rem;
+  }
+}

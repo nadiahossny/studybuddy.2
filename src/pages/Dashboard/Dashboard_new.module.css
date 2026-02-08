@@ -1,0 +1,223 @@
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* Character Card */
+.characterCard {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+  border-radius: 20px;
+  padding: 40px;
+  margin-bottom: 30px;
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  color: white;
+  animation: slideUp 0.5s ease-out;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.characterEmoji {
+  font-size: 7rem;
+  line-height: 1;
+  animation: wave 2s ease-in-out infinite;
+  flex-shrink: 0;
+}
+
+.greeting h1 {
+  margin: 0;
+  font-size: 2rem;
+  text-align: left;
+}
+
+.time {
+  margin: 8px 0 0;
+  opacity: 0.9;
+  font-size: 0.95rem;
+}
+
+/* Quote Card */
+.quoteCard {
+  background: linear-gradient(135deg, #fff9c4 0%, #fff176 100%);
+  border-radius: 15px;
+  padding: 30px;
+  margin-bottom: 30px;
+  text-align: center;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+  border-left: 4px solid var(--primary);
+}
+
+.quoteCard::before {
+  content: "✨";
+  display: block;
+  font-size: 1.5rem;
+  margin-bottom: 10px;
+}
+
+.quoteText {
+  font-size: 1.2rem;
+  font-style: italic;
+  color: #333;
+  margin: 0 0 10px;
+  font-weight: 500;
+}
+
+.quoteAuthor {
+  margin: 0;
+  color: #666;
+  font-size: 0.9rem;
+}
+
+/* Logs Section */
+.logsSection {
+  background: var(--card-bg);
+  border-radius: 15px;
+  padding: 25px;
+  margin-bottom: 30px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.logsSection h2 {
+  margin: 0 0 20px;
+  font-size: 1.3rem;
+  color: var(--text);
+}
+
+.logsList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.logItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px;
+  background: var(--bg-light);
+  border-radius: 8px;
+  font-size: 0.9rem;
+  transition: background-color 0.2s;
+}
+
+.logItem:hover {
+  background: var(--primary-light);
+}
+
+.logMessage {
+  color: var(--text);
+  flex: 1;
+  text-align: left;
+}
+
+.logTime {
+  color: #999;
+  font-size: 0.8rem;
+  white-space: nowrap;
+  margin-left: 10px;
+}
+
+.emptyLog {
+  text-align: center;
+  color: #999;
+  padding: 20px;
+  margin: 0;
+}
+
+/* Stats Grid */
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+}
+
+.statCard {
+  background: var(--card-bg);
+  border-radius: 15px;
+  padding: 30px;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+
+.statCard:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.statNumber {
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: var(--primary);
+  margin-bottom: 10px;
+}
+
+.statLabel {
+  font-size: 0.95rem;
+  color: #666;
+  font-weight: 500;
+}
+
+/* Dark Mode */
+:global(body.dark-mode) .characterCard {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+}
+
+:global(body.dark-mode) .quoteText {
+  color: #111;
+}
+
+:global(body.dark-mode) .quoteAuthor {
+  color: #444;
+}
+
+:global(body.dark-mode) .logItem {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+:global(body.dark-mode) .logItem:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+:global(body.dark-mode) .logMessage {
+  color: var(--text);
+}
+
+@keyframes wave {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(15deg);
+  }
+  75% {
+    transform: rotate(-15deg);
+  }
+}
+
+@media (max-width: 768px) {
+  .characterCard {
+    flex-direction: column;
+    text-align: center;
+    padding: 30px;
+  }
+
+  .characterEmoji {
+    font-size: 5rem;
+  }
+
+  .greeting h1 {
+    text-align: center;
+    font-size: 1.5rem;
+  }
+
+  .statsGrid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,85 @@
+.card {
+  background: var(--white);
+  padding: 20px;
+  margin-bottom: 15px;
+  border-radius: 15px;
+  border-left: 6px solid #ccc; /* Default, overridden inline by JSX */
+  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+  transition: opacity 0.3s;
+}
+
+.completed {
+  opacity: 0.6;
+}
+
+.completed .title {
+  text-decoration: line-through;
+  color: #999;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.titleGroup {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.titleGroup input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+  accent-color: var(--primary);
+}
+
+.title {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.actions button {
+  background: none;
+  border: none;
+  font-size: 1.2rem;
+  cursor: pointer;
+  margin-left: 10px;
+  padding: 5px;
+  border-radius: 50%;
+  transition: background 0.2s;
+}
+
+.actions button:hover {
+  background: var(--bg-light);
+}
+
+.details {
+  margin-top: 15px;
+  padding-top: 15px;
+  border-top: 1px solid var(--border);
+  animation: slideDown 0.3s ease-out;
+}
+
+.subtasks ul {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0;
+}
+
+.subtasks li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px;
+  background: var(--bg-light);
+  margin-bottom: 5px;
+  border-radius: 8px;
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
